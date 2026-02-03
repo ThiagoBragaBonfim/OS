@@ -1,0 +1,201 @@
+# Biblioteca `os` (Python)
+
+## Visão Geral
+
+A biblioteca **`os`** é um módulo padrão do Python usado para interagir com o **sistema operacional**. Ela permite manipular arquivos e diretórios, acessar variáveis de ambiente, executar comandos do sistema, lidar com caminhos de arquivos e obter informações sobre o ambiente em que o programa está rodando.
+
+> 📦 Não precisa instalar: a biblioteca `os` já vem com o Python.
+
+---
+
+## Importação
+
+```python
+import os
+```
+
+---
+
+## 1. Trabalhando com Diretórios
+
+### `os.getcwd()`
+
+**Descrição:** Retorna o diretório atual de trabalho.
+
+### `os.chdir(caminho)`
+
+**Descrição:** Altera o diretório atual para o caminho informado.
+
+### `os.listdir(caminho='.')`
+
+**Descrição:** Lista arquivos e pastas dentro de um diretório.
+
+### `os.mkdir(caminho)`
+
+**Descrição:** Cria um novo diretório.
+
+### `os.makedirs(caminho)`
+
+**Descrição:** Cria diretórios recursivamente (pastas dentro de pastas).
+
+### `os.rmdir(caminho)`
+
+**Descrição:** Remove um diretório vazio.
+
+### `os.removedirs(caminho)`
+
+**Descrição:** Remove diretórios recursivamente.
+
+---
+
+## 2. Manipulação de Arquivos
+
+### `os.remove(caminho)`
+
+**Descrição:** Remove (deleta) um arquivo.
+
+### `os.rename(origem, destino)`
+
+**Descrição:** Renomeia ou move um arquivo/diretório.
+
+### `os.stat(caminho)`
+
+**Descrição:** Retorna informações detalhadas sobre um arquivo.
+
+---
+
+## 3. Caminhos de Arquivos (`os.path`)
+
+### `os.path.exists(caminho)`
+
+**Descrição:** Verifica se um arquivo ou pasta existe.
+
+### `os.path.isfile(caminho)`
+
+**Descrição:** Verifica se o caminho é um arquivo.
+
+### `os.path.isdir(caminho)`
+
+**Descrição:** Verifica se o caminho é um diretório.
+
+### `os.path.join(*caminhos)`
+
+**Descrição:** Junta caminhos de forma segura para qualquer sistema operacional.
+
+### `os.path.abspath(caminho)`
+
+**Descrição:** Retorna o caminho absoluto.
+
+### `os.path.basename(caminho)`
+
+**Descrição:** Retorna o nome do arquivo.
+
+### `os.path.dirname(caminho)`
+
+**Descrição:** Retorna o diretório pai.
+
+### `os.path.splitext(caminho)`
+
+**Descrição:** Separa nome do arquivo e extensão.
+
+---
+
+## 4. Variáveis de Ambiente
+
+### `os.environ`
+
+**Descrição:** Dicionário com todas as variáveis de ambiente.
+
+### `os.getenv(nome, padrão=None)`
+
+**Descrição:** Obtém o valor de uma variável de ambiente.
+
+### `os.putenv(nome, valor)`
+
+**Descrição:** Define uma variável de ambiente.
+
+---
+
+## 5. Execução de Comandos do Sistema
+
+### `os.system(comando)`
+
+**Descrição:** Executa um comando do sistema operacional.
+
+⚠️ Uso simples, mas limitado. Para mais controle, prefira `subprocess`.
+
+---
+
+## 6. Informações do Sistema
+
+### `os.name`
+
+**Descrição:** Retorna o nome do sistema operacional (`nt`, `posix`).
+
+### `os.sep`
+
+**Descrição:** Separador de diretórios do sistema (`/` ou `\\`).
+
+### `os.linesep`
+
+**Descrição:** Quebra de linha padrão do sistema.
+
+### `os.cpu_count()`
+
+**Descrição:** Retorna o número de CPUs disponíveis.
+
+---
+
+## 7. Permissões e Processos
+
+### `os.access(caminho, modo)`
+
+**Descrição:** Verifica permissões de acesso.
+
+Modos comuns:
+
+* `os.R_OK` → leitura
+* `os.W_OK` → escrita
+* `os.X_OK` → execução
+
+### `os.getpid()`
+
+**Descrição:** Retorna o PID do processo atual.
+
+### `os.getlogin()`
+
+**Descrição:** Retorna o usuário logado.
+
+---
+
+## 8. Variáveis Úteis
+
+### `os.curdir`
+
+**Descrição:** Representa o diretório atual (`.`).
+
+### `os.pardir`
+
+**Descrição:** Representa o diretório pai (`..`).
+
+---
+
+## Boas Práticas
+
+✔ Use `os.path.join()` para evitar erros entre Windows/Linux
+✔ Sempre verifique se arquivos existem antes de remover
+✔ Para comandos avançados, use `subprocess`
+
+---
+
+## Quando Usar `os`
+
+* Criar e gerenciar arquivos/pastas
+* Automatizar tarefas do sistema
+* Ler variáveis de ambiente
+* Criar scripts multiplataforma
+
+---
+
+📘 **Resumo:**
+A biblioteca `os` é essencial para qualquer desenvolvedor Python que precise interagir com o sistema operacional de forma segura e portátil.
