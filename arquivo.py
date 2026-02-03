@@ -14,6 +14,9 @@ def mostrar_pasta():
             indicador += 1
             print(indicador,"-",itens)
    linha()
+
+
+
 # caminho da pasta que sera modificada
 lista_de_endereco = ["/code/python/os","/code/python","/code","/code/web_site","/code/arduino","/code/web_site/arduncode","/code/python/os/projeto_arquivo",]
 print("1-Ver lista de endereços")
@@ -22,7 +25,7 @@ opcao = int(input(">>>  "))
 
 if opcao == 1:
     while True:
-        indice = 0
+        indice = -1
         for enderecos in lista_de_endereco:
             indice += 1
             print(indice,"-",enderecos)
