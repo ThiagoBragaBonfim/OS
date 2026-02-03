@@ -4,8 +4,10 @@ def titulo(texto):
   print("-"*50)
   print(" "*8,texto.upper())
   print("-"*50)
+
 def linha():
    print("-"*50)
+
 def mostrar_pasta():
    indicador = 0
    for itens in (os.listdir(pasta)):
@@ -17,6 +19,7 @@ lista_de_endereco = ["/code/python/os","/code/python","/code","/code/web_site","
 print("1-Ver lista de endereços")
 print("2-Digitar endereço")
 opcao = int(input(">>>  "))
+
 if opcao == 1:
     while True:
         indice = 0
@@ -24,7 +27,8 @@ if opcao == 1:
             indice += 1
             print(indice,"-",enderecos)
         linha()
-        num_endereco = int(input("Informe o numero do endereço desejado: "))-1
+        num_endereco = int(input("Informe o numero do endereço desejado: "))
+
         if 0 <= num_endereco < len(lista_de_endereco):
             endereco = lista_de_endereco[num_endereco]
             c = "c:"
@@ -46,6 +50,7 @@ if opcao == 2:
             break
         else:
             print("Endereço não encontrado")
+
 while True:
     pasta = pasta
     titulo("Gerenciador de Arquivos")
@@ -63,10 +68,12 @@ while True:
     linha()
     opcao = int(input(">>>   "))
     #fechar programa
+    
     if opcao == 0:
        print("Programa fechado")
        break
     #criar pasta
+
     if opcao == 1:
        titulo("Criar pasta")
        nome_nova_pasta = input("Qual será o nome da pasta?: ")
@@ -74,11 +81,13 @@ while True:
        os.mkdir(criar_pasta)
        print("Pasta criada com sucesso!!!")
        mostrar_pasta()
-       
+
+
     # excluir pasta
     if opcao == 2:
         titulo("Em Manutenção!!!")
-        
+
+
     #renomear pasta
     if opcao == 3:
        titulo("renomear pasta")
@@ -89,20 +98,24 @@ while True:
        antigo = os.path.join(pasta,nome_antigo_pasta)
        novo = os.path.join(pasta,nome_novo_pasta)
 
+
        if os.path.isdir(antigo):
           os.rename(antigo,novo) 
           print("Pasta renomeada com sucesso!")
           linha()
-          mostrar_pasta() 
+          mostrar_pasta()
+ 
     #Verificar Pasta
     if opcao == 4:
         titulo("Verificar pasta")
         mostrar_pasta()
         print("A pasta possui",len(os.listdir(pasta)),"itens") 
+
     #abrir pasta
     if opcao == 5:
         titulo("Abrir pasta")
         os.startfile(pasta)
+
     #mudar caminho    
     if opcao == 6:
         titulo("Mudar Caminho")
@@ -118,7 +131,7 @@ while True:
                     indice += 1
                     print(indice,"-",enderecos)
                 linha()
-                num_endereco = int(input("Informe o numero do endereço desejado: "))-1
+                num_endereco = int(input("Informe o numero do endereço desejado: "))
                 if 0<= num_endereco < len(lista_de_endereco):
                     endereco = lista_de_endereco[num_endereco]
                     c = "c:"
@@ -141,10 +154,11 @@ while True:
                     break
                 else:
                     print("Endereço não encontrado")
+    #abrir cmd         
     if opcao == 7:
         titulo("Abrir Cmd")
         os.system(f'start cmd /k "cd/d {pasta}')
-    
+    # abrir pasta no vscode
     if opcao == 8:
         titulo("Abrir pasta no VScode")
         print(f"Abrndo pasta {pasta} no VS code")
